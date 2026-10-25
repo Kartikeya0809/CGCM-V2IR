@@ -6,7 +6,7 @@ Indraprastha Institute of Information Technology Delhi
 
 \* Equal contribution
 
-[Paper (ACM DL)](#) <!-- TODO: add link once published -->
+[Paper (ACM DL)](#)
 
 ---
 
