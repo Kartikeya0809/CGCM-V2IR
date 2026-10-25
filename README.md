@@ -19,13 +19,38 @@ This repository contains the official implementation of:
 - **CGCM (ControlNet-Guided Consistency Model)** — our main method. A ControlNet-style branch encodes the RGB image and injects its features into every encoder level of a consistency-model UNet through zero-initialized convolutions. CGCM generates an IR image in a **single step (0.55 s/image, ~6× faster than diffusion baselines)** and achieves the best FID on M3FD, FLIR and NII-CU against reproduced GAN, diffusion and flow-matching baselines.
 - **SGCM (Semantic-Guided Consistency Model)** — a diagnostic input-level variant that conditions on the RGB image plus a segmentation mask (SAM), a depth map (MiDaS) and a teacher IR prediction from a pretrained translator.
 
-### Results (256×256)
+<p align="center">
+  <img src="assets/cgcm_architecture.png" width="90%" alt="CGCM architecture">
+</p>
+<p align="center"><em>CGCM: a ControlNet encoder extracts multi-scale features from the RGB image and injects them into every encoder level of the consistency model through zero convolutions. At inference, an IR image is generated from noise in a single step.</em></p>
 
-| Dataset | Method | LPIPS ↓ | PSNR ↑ | SSIM ↑ | FID ↓ |
-|---|---|---|---|---|---|
-| M3FD | CGCM | 0.21 | 20.48 | 0.73 | 70.06 |
-| FLIR | CGCM | 0.32 | 18.86 | 0.54 | 70.80 |
-| NII-CU | CGCM | 0.20 | 25.20 | 0.92 | 69.08 |
+### Qualitative results (M3FD)
+
+<p align="center">
+  <img src="assets/qualitative_m3fd.png" width="100%" alt="Qualitative comparison on M3FD">
+</p>
+
+### Quantitative results (FID ↓, 256×256)
+
+| Method | M3FD | FLIR | NII-CU |
+|---|---|---|---|
+| pix2pixHD | 164.72 | 143.77 | 122.01 |
+| VQGAN | 119.13 | 109.79 | 109.59 |
+| DiffV2IR (diffusion) | 76.67 | – | – |
+| ThermalGen (flow matching) | – | 82.79 | 76.16 |
+| **CGCM (ours)** | **70.06** | **70.80** | **69.08** |
+| SGCM (ours)† | 66.53 | 75.78 | 67.55 |
+
+† SGCM uses a teacher IR prediction (DiffV2IR on M3FD, ThermalGen on FLIR/NII-CU) as an extra input, so it is not protocol-matched to the baselines.
+
+### Inference speed (256×256, batch size 1)
+
+| Method | Time (s/image) |
+|---|---|
+| DiffV2IR | 3.53 |
+| ThermalGen | 2.88 |
+| **CGCM (ours)** | **0.55** |
+| SGCM (excl. / incl. preprocessing) | 1.01 / ~6 |
 
 See the paper for full comparisons, ablations and zero-shot results.
 
@@ -36,8 +61,8 @@ See the paper for full comparisons, ablations and zero-shot results.
 Python ≥ 3.8.10. We recommend a fresh virtual environment.
 
 ```bash
-git clone https://github.com/<your-username>/CGCM.git
-cd CGCM
+git clone https://github.com/Kartikeya0809/CGCM-V2IR.git
+cd CGCM-V2IR
 pip install -r requirements.txt
 ```
 
