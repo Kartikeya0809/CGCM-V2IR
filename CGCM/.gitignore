@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Data, weights and outputs (do not commit)
+datasets/
+checkpoints/
+logs/
+generations/
+*.ckpt
+*.pth
+*.pt
+*.csv
+
+# OS
+.DS_Store
